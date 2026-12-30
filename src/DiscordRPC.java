@@ -775,7 +775,7 @@ public final class DiscordRPC {
         long lastUpdateNanos;
         boolean busy, active, closing;
         Window() {
-            super("DiscordRPC v1.0");
+            super("DiscordRPC v1.1");
             setUndecorated(true);
             setResizable(false);
             setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
@@ -900,7 +900,7 @@ public final class DiscordRPC {
             JPanel bar = new JPanel(new BorderLayout());
             bar.setBackground(new Color(29, 36, 52));
             bar.setBorder(new MatteBorder(0, 0, 1, 0, new Color(65, 79, 103)));
-            JLabel name = label("DiscordRPC v1.0");
+            JLabel name = label("DiscordRPC v1.1");
             name.setFont(base.deriveFont(Font.BOLD, 13f));
             name.setBorder(new EmptyBorder(0, 12, 0, 0));
             bar.add(name, BorderLayout.CENTER);

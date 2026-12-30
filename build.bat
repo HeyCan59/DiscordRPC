@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-set "JAR_NAME=DiscordRPC v1.0.jar"
+set "JAR_NAME=DiscordRPC v1.1.jar"
 
 if not exist dist mkdir dist
 javac --release 17 -encoding UTF-8 -d dist src\DiscordRPC.java
