@@ -211,7 +211,7 @@ Windows 路徑選擇及錯誤回報已透過模擬測試驗證，仍需要實際
 - GitHub：https://github.com/
 - Discord：https://discord.gg/CHtjGwpfak
 - 點擊圖示使用 Java Desktop.browse 在系統預設瀏覽器開啟，若系統不支援則顯示網址，不會自動開網頁。
-- 圖示來自 Simple Icons v16：https://simpleicons.org/ ；原始 SVG 及轉色 PNG 放於 assets/，PNG 也內嵌於 Java 原始碼及 JAR。品牌商標屬原品牌權利人；僅用於表示連結目的地。
+- 圖示來自 Simple Icons v16：https://simpleicons.org/ ；原始 SVG 及轉色 PNG 放於 assets/，PNG 於建置時打包至 JAR，並透過 Java 資源路徑載入。品牌商標屬原品牌權利人；僅用於表示連結目的地。
 - 已測試圖示解碼及繪製、兩個網址及既有配置、RPC 模擬功能。實際 Windows 畫面及點擊開啟瀏覽器尚待驗證。
 
 </details>

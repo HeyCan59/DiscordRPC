@@ -692,92 +692,35 @@ public final class DiscordRPC {
         }
     }
 
-    // ===== 內嵌社群圖示與連結 =====
+    // ===== 社群圖示與連結 =====
     enum BrandLink {
         GITHUB(
                 "GitHub",
                 "https://github.com/HeyCan59/DiscordRPC",
-                "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAACxLAAAsSwGlPZapAAAJtUlEQVR4nO1dDawdRRWe" +
-                "Aor/gCL+oUFN/IWqqGj8QfyNmmjEfyXWH5TGpFaNxCIoREmMNVUkGiOoCIWghZDiTxtRsArRKIj4kyhqBayW9vXtzO45e+/b" +
-                "c7btG3P23r76Xu99d+/ds3f33u2XTPKS997MzjlnzsycvzHmMA6jH+71/kEu5pUB0tsd0vkO6FsW6RoLvNkB/9wi3SEt+xl4" +
-                "s/xO/kb+NvufmE/x3h/dd4DDWAzn5p4UAn/AIm20yP+yQPsdsi/SpI+sL6SrHPD77dzcE5cM22wEkL7IIn/dIm8vSuzcTEH+" +
-                "h0W+dDZKX2iaKukO6QKHfPe4iN63Af/VIX2mESvDxnxypl6A9lZOeOypqn4chnyqmTaELX6uA77OAs1XTWg3mBHzwghRjWbS" +
-                "MdNqPbYr8bUnvOvFDGFEu32imTR474+wmJ7jkKBqIrrCjSIH9HHv/ZFmEmBjfrYFuqt6wrHyaqA7A6RnmjrDAa9ySK2qieXK" +
-                "akBzFvkjpm7Y4f2DHdDllRMIx7YaNu7a5R9q6oCg3X6CA/pz1URx42YC0B/3tFqPq5T4UZQ8dZw3WFezZpHv3QP0tIqIn77A" +
-                "Au2pmgiuciZQEED64rESXwZ0SHHVk3e1aYRBlJ42HuIjPcsi2eonzfVbCWUfU2XDtcj3VT1ZV9cG/B8xNJZC/DD0x3YshzWY" +
-                "KNa4Af0lCPwj1BlggW+ofHI4IQ34OlXiiy2k8knhpLX0o5rHTR72AyzSFWLA8t4/MLMPIX/YAV/vgJLqicP9vtk6pO/amN8l" +
-                "d5yF70f6/dD9ASVhyM8rbGKwyP8cZTJBlLyuN0P9cS5K1ozaryul0e0u4rMkCKDXNzuk80bs++/9+swFC3zxiBOKvPcPWK5v" +
-                "7/1RAfLZcpusTOLFagv0pjxH7wLMvWgk4ssV2wLRaBPjX+Qdx3t/tEO6sJ9q6nqo7rHA2yzS1Q55g0VaZ4HOFZ9Dp9G6zK+L" +
-                "fIkD+r4FujU7Evb7PqTQYrrae78i5zeukP8ZiQFAiaizoRngkG8qIF0bRmM43+KQ/y2EFsLK/lPE6ihHZwvpSxzQ2s7+w7sd" +
-                "0Cbx1A3blwhVAXpsGWowWZaFljfQWjNlsEhXFlR3b8g9mEP6XaHBYn63mTI45C8XEkqk3+QaKIiS1xYbKGPAO8yUwQF/qShd" +
-                "wjh51cCBLNAviw4kIYBmymCRv1ZYMIFvyWFmLkj8zkAXmymDRf6RBm2WNVs7oMtqaQupASSeVIc29M2eA8iNbeSz7tIVgHxf" +
-                "3jP2JKBznNUJpxRzR8+Qedk4VTjcbYXtIDVCJz9BkTZIbz1kEAnDUxxky8REkuWA2PfVVFBnj9zcK65HxUqZ2XacP8ZMGVzM" +
-                "KyUwS4cJ1F6khuR8qsNZmg/j5AwzpbCYrtbTEukrFKyeSxrQD8wUw2dBx3Snkhr6/ELHDunXGtJf++BVBTigNytpi1sPOl2A" +
-                "UoVOt5oGwGeroLgzSbyMmbPGtfg5Kuon4veahsACf0FlFcR8ssr53wLtm8aTTz+In0KDAQHS20T/f1aBAXeZBsF7f5SEIxZn" +
-                "Ap0vjoZrCjMA6UrTMLiCPpMu3a6SXf02BU5eaBoGh3Stgub4ldj//1SYAVGyxjQMFvgbKqpb6igU7UjCS0zD4IDXF1dBvF1W" +
-                "wGzxjtLVpmFwyF8tvgJ4xmgY4QKgT5qGwWVlcQqqbqA5o+NooAtMw2CRNirsAXuNxnlWHNamYXDIP1UQXJDNZLeCLrvRNAxO" +
-                "o9QO8C6VU5AcZU2D4L1fobF3Cu1Fl92hwABqUm22WaRnFFc/mQq6XS31SIJgTUMQIJ+twgDg60WXfUWFAUifNg2BRbpCZwXw" +
-                "BjnPrlVaTr81DbGEWoXLa9ai5GMmiJPXKHHTj5SIMGGwUfJ6LXqFcfJKI44UtZJiwOvNlMMi/1AtgiT0xx7oVClhjloA/lFm" +
-                "ShFImQaFYrJdYf2bqm17gbPIl5gphUPeqkcnunqh4xD4g2odA+2bxoq0NuL3aNGouwJWLS4vqVhaUsITEf2jzZRgFujpWpHj" +
-                "XSHdvzuOH7NoEK2Ir4OD8DaJOTITjjiOT5CEa1XplxvwUmS5uqqDdJgwO+sfbiYUQbt9omyW2nTpab4Pw+QktR3+/5tMIOZT" +
-                "zIQhjJMzHPBOfaGk/X1rConE6nM743hbTBVS+MJMQjYM8qVZsFkptOCfDSi8mluydw1bRUWSHOTEVUdGOOePkaIcZRcilNPU" +
-                "8k+GAN8/SKUcKGgtBTmk3LtIzFAVc2UM4PVSVb3KXDIxoYdx8mqL9D2dSLeB894xUPg6hS+Wk2JyUZQ8pfceMnw9BSsSB7Qp" +
-                "S36IeWWZfgU5GjtMT5dN0ALfrJfxkq+FQJ/IlQ+VVQxfnpO7e2XCyIooequ2QPsyLx3QpkK1drqQlzEk/0EEZ5zE7iG4Qe7C" +
-                "I1LjJgeh5iVMe6kKySpMFdzMLdB+UQ1Fib8wnyhZUyXxuwxYl/uDd+70D1mu3s7i1UDfWcoERH98oc0M6NtG24crVbEqIz7f" +
-                "M/RqdsDvK+INk7prI0t/mDzZKEOjCMmoTfKMR5WaXLljkuIkJ5qlfcjqGJ4BfLMW0ZfM50g1T5ZmgY5BRqjcJwWg23rtB1ml" +
-                "qppE2VmFXIgh54KFV7McnYpUShTJy54hzHFPsNntMz3dlATxwY5V+jWClrOswE4ttzyD3tSvH/GUOaTPSeUoMU0cXDks9pat" +
-                "wmipTW1KhI35nWNkwBa1S2ZmkgXekUOC5yXrMk9kgTQzZkh2+ngkn7dLfVTVj5dCQ3nKWErRD1PnB+WwbAZQqzTrrxjr8njO" +
-                "pOSkaSADLNC+EOnMUieRZyPLNtOIzzI1QxjyqSUSf35sT1xZ4C/m+KC9cv2uU92gsFwGnDvm8Ox8SWry3JNUiKpi0y0rw/1Q" +
-                "ya8oLlYGzhtNIQlpWVoP0FoL9EaJpo6i9PlSq6hjtsjuCtdqWED7QcJltHV+APwhUyXkA5SqrXhpMzP+YaV9a5SepscAaoVI" +
-                "bzF1gMX0pQM9aTlbUMb7K13IG8Eqki+hnHULNJhttx/fueUWm1x4IGC1BCgVpv2J+iVLNXa+U9t/6CdPXLdFkX9kWd+XlbIv" +
-                "Ftkhp7ojTN0hF55Ra1Ag+uPrxgDxdZfhoxjDakjPGdYzFsfxCWV9k8P0ZUMRX7yCwKsmugqwqJRuoFMutTQzwusWeeEwfXm+" +
-                "TVYCcem8Mo/E1bw7jLxh0COgUYl7wMB7APB/LdCnJjmeNeeKyGKP7j5U19Ifyhy7G2xwf4/ojm3iA69jxF6psJ0Hdi6TDEt5" +
-                "/WgcSX5SVFzG6mS70EUTt7kehlHF/wCgROV88WzdjwAAAABJRU5ErkJggg=="
+                "/assets/github.png"
         ),
         DISCORD(
                 "Discord",
                 "https://discord.gg/CHtjGwpfak",
-                "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAACxLAAAsSwGlPZapAAAH2ElEQVR4nO1dCYwUVRBt" +
-                "T8R4Rk08IkExXlHjLeIVNZ6JRkWDUWOI0Xii8YqCx6ocAmG368+iZEGZqRrAsMYjKocnUSIegLdRRAExROOFIiL3M9U7wO4y" +
-                "u/R095/uHf5LKtnsbrrqV/2uf71f7XkODg4ODg4ODg4ODg4ODg4OWwfqm9HdZ5xqGANIcHW19BrBtSS4wxTRO5/HTt7WAvMs" +
-                "9iHGNcQYR4zPDGONESAQxvKGIvazbUN9AQcYxooNekmwmgSfGEaTdoJRE7G3VytobsZ2hnEWMYYZwRwjWLfR4eXlKds2EePp" +
-                "LdiwzjA+JsEQYpxeV4dtva4EANsYQR8S5Ejw8xYaizbCWKU91JZtjZOwv+qoxCZiLCGB7wtO8bKMnOAgI3iSGIsqcrq0a7Bg" +
-                "ZLnnj3gGu6oDGybiYCrgGFPACVTEuaaAs/Xnxgk4Wv82Oo99Rzdjl3LPIMbwOLYZxg/EGEyMHl5mensB5xPjlRDpJWyP+8sw" +
-                "HjWCscSYRoyvifFPhOf8bQRfkWCqPqv0zKUJ2bjWCF7UDqA+SMX5RnAhCeYl0SDThYUE32ggqup8nSmQ4Ne0G28yIjrW+Xns" +
-                "UbUAEGNS2o022RPrM7gAuQIuykBjkUHRMbCP9ZWrESzMQGORUfm8qQk7WAtAaSaRdiORcXnAivNHjceBJPg3Aw1ElkV95OfR" +
-                "M/EAGMHEtBtnuoowOFHnByvPhBZaW4OQLtSKODK5ALSsJlNvmOlCQoLnk3E+4/S0G2O6oBBjPRVxUhIBeDvtxpiuK1NiOT9X" +
-                "wMkZaAS6suTyOC1yAHTHL+0GmK31LfCLOMzNfJDIWJDL4/CKA6AnWhnoPagRGVOR8/VEKTgYSd9w1IQwljc1Y/fwvZ9xS+pG" +
-                "S83JrZWkn9kZMBi1JErDCeV8n3FE2saaWhXGcWHSz7BMGCs1KIwRYTg97sBFrAVhYacsioYijk+9l0iNSxG9O04/giGpGyi1" +
-                "LZriOwyAYXyZtoGm9uXzjlnD1TCA8S0x7tXleX0zutc1Y0elNfqMm4jxQRX0zzWC200BvYxBN6WnNzIOzQnuVOdUwwdlqY2+" +
-                "4HrLStcS48HOWAMAtqECrivRCpN2/IpcATd3xnZWNrfeGyDBSqtBKOLGcvlfrDlfOfgFXN5h7msHJdsaxm8J2rBMafJeSASk" +
-                "X8Zyi/6QzZQawY8We/+9XoXwGRckSPi9pmL9FjOCMsg3583bi/ZHURnExBiXgP6Xo+gu6X+tKuNAjnGFLUV+EZdGdYApoFeJ" +
-                "Ch5ZfyPjxKj6g/tr9jpm302RFoy0pGhp3QxsH9UBCmK8H6OR87yYIMYCK75hDG2tZJolJS8l4IDBaTKWDeMZS51zeutG/mRD" +
-                "CQnqE3DADdUc/NsjJ3jYim8YSwIFerHAUoRBRQyK6wBfcFlU/TlB/7j6iXGbpQCs13tvLXNuSwHQS3txHZAT9I+snzEgrn4j" +
-                "GGjLP7r5qQouyTJJlYoYlGYHMIxGW/7xGf1sn/8uju0AwfQY+mcloN/m/tB9quAJiwpaXrOIeHoi9mxdVqBS0TVEnIvfukmo" +
-                "udqafxgNugZ41mYAiDE5qgMM47HY+gV+ZP2CMdZ9Y20NsEnWkeC8ShtfLzgk2ESLH4CVoQ7D20FX0JWWNYjwBsywneM2KPpF" +
-                "txXCNt7XqXHLvn1S+r/TEgZh9ev/GsZ8237RKi2agr6v2mXmEAUv/Dx6BqVsku8E85VyE4qWUwXnl2z6weo29GZBaNlYG0OC" +
-                "o9o3nBg9SFBn9SKgphTGiHJvY5Dy9G+2007bTvm7V3FJmeSCsYAE7+g0M6i3YHO2Ub7x8wzjDRK8qSkqJR/8o2/AH2kod4Lg" +
-                "mNRLYqbhBNF8wFilKeg/50Ck0ol0TNQArHYBQHopiBh/ugAgrTT6h44BjowrqaWgJZ6VRY8ThExB8zUA7zmHIa0x4ENNQa9a" +
-                "VLLYOs1PLKYIwb+aJiw+f6q1MjTEmNDUhJ11Y42KuCtuPVFTTcer0xmPNTL2Kt0YnWwpAKKbT/2SXguUiLgXt95rUX6Q/s4w" +
-                "notzyGJsCWOFdhqtg6ok3da2mwKutKFPn9uyESY4ysZgrOOLVltpv/FlithNC2VTS/XFRIqpRpSlaoN2QrWpvZ05wTmapy04" +
-                "f+5m9YSUK6+7gXGpgB3IFC0xXG77t24Gti9RAAeS4HWbAdHL56XNt4e0wmE51t7GasD6f8k7fo0y4vRORDlfbHjdlKbyqSUH" +
-                "fKEXMXRs6NAAz/OC+tCCvoGjGOON4N3SucWyMDuMJTrhTCMoEOMRElylW9CdkYSVo6MXN3Rn1krbBbP9PI7trN1temWOcX+U" +
-                "ms226SrGoJse1uvBjQZKRQ/P9XdxPsagNEpLne5vEtzdflwJBf2ggn7YIMmqKZritNK5lzHkCjg54TMJPQuXSo5CO4SW3jKM" +
-                "txIybKyXUZjkpuTToxABtohgViCYFcOwZYn0CEvQY9GYU+SZfgFneraRK+IMErwQITUN9DIOEjxeUZtavoPTrDO5qhtbYo4N" +
-                "DzN1VAqG1brKCUEHeZ2thXmbiWGsVMmtFFqMyDDu6Wgxp/tB5ZgQWUWJlLXpC09tZY7eKQ6o5VmErvACSmErpoHeD/a6GAxj" +
-                "aCv7F+mbHqn2W1rQRY/mRXV+3HtiqaWiIgYlUnzVwcHBwcHBwcHBwcHBwcHBwcsE/gcgNTzlNicdNQAAAABJRU5ErkJggg=="
+                "/assets/discord.png"
         );
         final String label;
         final URI uri;
         final BufferedImage image;
-        BrandLink(String label, String url, String data) {
+
+        BrandLink(String label, String url, String path) {
             this.label = label;
             this.uri = URI.create(url);
             try {
                 ImageIO.setUseCache(false);
-                image = ImageIO.read(new ByteArrayInputStream(Base64.getDecoder().decode(data)));
-                if (image == null) {
-                    throw new IOException("Invalid icon");
+                try (InputStream stream = DiscordRPC.class.getResourceAsStream(path)) {
+                    if (stream == null) {
+                        throw new IOException("Icon not found: " + path);
+                    }
+                    image = ImageIO.read(stream);
+                    if (image == null) {
+                        throw new IOException("Invalid icon: " + path);
+                    }
                 }
             } catch (IOException e) {
                 throw new ExceptionInInitializerError(e);
